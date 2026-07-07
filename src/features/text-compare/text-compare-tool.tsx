@@ -537,7 +537,7 @@ export function TextCompareTool() {
   }
 
   return (
-    <section className="grid min-h-0 gap-3">
+    <section className="grid min-h-0 content-start gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white p-3 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => runComparison(true)} variant="primary">
