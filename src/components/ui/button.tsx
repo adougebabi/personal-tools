@@ -12,15 +12,15 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "border-teal-600/45 bg-teal-500/85 text-teal-950 shadow-[inset_0_1px_0_oklch(100%_0_0_/_0.55)] hover:bg-teal-400 focus-visible:ring-teal-500/30",
+    "border-slate-900 bg-slate-900 text-white shadow-sm hover:border-slate-800 hover:bg-slate-800 focus-visible:ring-slate-500/25",
   secondary:
-    "border-slate-300 bg-white text-slate-800 hover:border-teal-300 hover:bg-teal-50 focus-visible:ring-teal-500/25",
+    "border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-slate-400/20",
   ghost:
     "border-transparent bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400/25",
   danger:
-    "border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 focus-visible:ring-rose-500/25",
+    "border-rose-200 bg-white text-rose-700 shadow-sm hover:border-rose-300 hover:bg-rose-50 focus-visible:ring-rose-400/20",
   quiet:
-    "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 focus-visible:ring-slate-400/20",
+    "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-white focus-visible:ring-slate-400/20",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

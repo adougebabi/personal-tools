@@ -18,7 +18,7 @@ export const tools: ToolDefinition[] = [
     path: "/text-compare",
     title: "文本比较",
     shortTitle: "文本",
-    description: "实时比较两段文本差异",
+    description: "比对两段文本并合并差异",
     eyebrow: "Text diff",
     icon: FileText,
   },

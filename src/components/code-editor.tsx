@@ -1,9 +1,10 @@
 import { basicSetup } from "codemirror";
+import { indentLess, insertTab } from "@codemirror/commands";
 import { json } from "@codemirror/lang-json";
 import { yaml } from "@codemirror/lang-yaml";
 import { setDiagnostics, lintGutter, type Diagnostic } from "@codemirror/lint";
 import { EditorState } from "@codemirror/state";
-import { EditorView, lineNumbers } from "@codemirror/view";
+import { EditorView, keymap, lineNumbers } from "@codemirror/view";
 import {
   forwardRef,
   useEffect,
@@ -110,6 +111,12 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(
           languageExtension,
           EditorView.lineWrapping,
           EditorState.readOnly.of(readOnly),
+          readOnly
+            ? []
+            : keymap.of([
+                { key: "Tab", run: insertTab },
+                { key: "Shift-Tab", run: indentLess },
+              ]),
           EditorView.domEventHandlers({
             focus: (_event, view) => {
               view.dom.setAttribute("aria-label", ariaLabel);

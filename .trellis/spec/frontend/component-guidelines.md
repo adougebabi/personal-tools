@@ -44,6 +44,7 @@ Components should feel like a compact utility workbench: dense, scannable, and p
 - Icon-only controls need `aria-label` or visible text.
 - Error diagnostics must be clickable/focusable and move focus to the editor location when possible.
 - Editors need accessible labels.
+- Editable CodeMirror instances should bind `Tab` to `insertTab` and `Shift-Tab` to `indentLess`; keep this binding out of read-only output editors so users can still tab through non-editable UI.
 - Disabled controls should be visibly disabled and not rely only on color.
 
 ---
