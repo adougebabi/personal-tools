@@ -92,3 +92,56 @@ const [treeValue, setTreeValue] = useState({});
 const jsonDraft = useLocalDraft("json:source", sampleJson);
 const parseResult = parseJson(jsonDraft.value);
 ```
+
+## Scenario: Tool-Scoped Draft Key Changes
+
+### 1. Scope / Trigger
+
+- Trigger: one reusable component or hook reads browser-local drafts for multiple tools, such as JSON and YAML formatter routes.
+
+### 2. Signatures
+
+- Hook: `useLocalDraft<T>(key: string, fallback: T)`
+- Route element: `<FormatterTool key="json" kind="json" />`
+
+### 3. Contracts
+
+- `key` is part of the draft identity, not just a storage destination.
+- When `key` changes, the visible value must come from `readDraft(nextKey, fallback)`.
+- A stale value from the previous key must never be written to the next key during route transitions.
+- When React may reuse the same component type for sibling routes, route elements should provide a stable React `key` per tool identity.
+
+### 4. Validation & Error Matrix
+
+- Switch `/json` -> `/yaml` -> YAML editor shows YAML draft or fallback.
+- Switch `/yaml` -> `/json` -> JSON editor shows JSON draft or fallback.
+- Missing next-key draft -> use that tool's fallback, not the previous tool's current value.
+- Invalid stored next-key JSON -> use that tool's fallback.
+
+### 5. Good/Base/Bad Cases
+
+- Good: edit JSON, navigate to YAML, YAML content remains independent.
+- Base: first visit to `/yaml` after editing JSON shows the YAML sample.
+- Bad: editing JSON then opening YAML shows the JSON content and autosaves it into `yaml:source`.
+
+### 6. Tests Required
+
+- Manually verify route switching between `/json` and `/yaml` after editing one tool.
+- For browser automation, seed `personal-tools:v1:json:source` and `personal-tools:v1:yaml:source`, then assert each route renders the matching value after client-side navigation.
+- Run `npm run lint`, `npm run test`, and `npm run build`.
+
+### 7. Wrong vs Correct
+
+#### Wrong
+
+```tsx
+<Route path="json" element={<FormatterTool kind="json" />} />
+<Route path="yaml" element={<FormatterTool kind="yaml" />} />
+```
+
+#### Correct
+
+```tsx
+<Route path="json" element={<FormatterTool key="json" kind="json" />} />
+<Route path="yaml" element={<FormatterTool key="yaml" kind="yaml" />} />
+```

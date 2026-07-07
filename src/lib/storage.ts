@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 
 const STORAGE_PREFIX = "personal-tools:v1";
 const WRITE_DELAY_MS = 250;
@@ -32,20 +32,47 @@ export function removeDraft(key: string) {
 }
 
 export function useLocalDraft<T>(key: string, fallback: T) {
-  const [value, setValue] = useState<T>(() => readDraft(key, fallback));
+  const [draft, setDraft] = useState<{ key: string; value: T }>(() => ({
+    key,
+    value: readDraft(key, fallback),
+  }));
   const storageKey = useMemo(() => getStorageKey(key), [key]);
+  const value = draft.key === key ? draft.value : readDraft(key, fallback);
 
   useEffect(() => {
+    if (draft.key !== key) {
+      setDraft({ key, value: readDraft(key, fallback) });
+    }
+  }, [draft.key, fallback, key]);
+
+  useEffect(() => {
+    if (draft.key !== key) {
+      return undefined;
+    }
+
     const timeout = window.setTimeout(() => {
-      window.localStorage.setItem(storageKey, JSON.stringify(value));
+      window.localStorage.setItem(storageKey, JSON.stringify(draft.value));
     }, WRITE_DELAY_MS);
 
     return () => window.clearTimeout(timeout);
-  }, [storageKey, value]);
+  }, [draft.key, draft.value, key, storageKey]);
+
+  const setValue: Dispatch<SetStateAction<T>> = (nextValue) => {
+    setDraft((current) => {
+      const currentValue =
+        current.key === key ? current.value : readDraft(key, fallback);
+      const resolvedValue =
+        typeof nextValue === "function"
+          ? (nextValue as (previous: T) => T)(currentValue)
+          : nextValue;
+
+      return { key, value: resolvedValue };
+    });
+  };
 
   function clearDraft(nextValue: T = fallback) {
     removeDraft(key);
-    setValue(nextValue);
+    setDraft({ key, value: nextValue });
   }
 
   return {

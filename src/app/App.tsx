@@ -39,7 +39,7 @@ export function App() {
           path="json"
           element={
             <Suspense fallback={<ToolFallback />}>
-              <FormatterTool kind="json" />
+              <FormatterTool key="json" kind="json" />
             </Suspense>
           }
         />
@@ -47,7 +47,7 @@ export function App() {
           path="yaml"
           element={
             <Suspense fallback={<ToolFallback />}>
-              <FormatterTool kind="yaml" />
+              <FormatterTool key="yaml" kind="yaml" />
             </Suspense>
           }
         />
