@@ -1,0 +1,10 @@
+services:
+  personal-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: personal-tools:latest
+    container_name: personal-tools
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8088}:8080"
