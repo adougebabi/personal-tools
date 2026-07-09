@@ -1,0 +1,6 @@
+services:
+  personal-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${PERSONAL_TOOLS_IMAGE:-personal-tools:latest}

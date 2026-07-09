@@ -69,10 +69,31 @@ npm run preview
 
 ## Docker 部署
 
-构建并启动：
+### 使用 Docker Hub 镜像在 NAS 上运行
+
+GitHub Actions 会在推送到 `main` 分支、推送 `v*` 标签，或者手动触发 workflow 时自动构建镜像并推送到 Docker Hub。首次使用前，在 GitHub 仓库的 `Settings -> Secrets and variables -> Actions` 中添加两个 Repository secrets：
+
+- `DOCKERHUB_USERNAME`：Docker Hub 用户名
+- `DOCKERHUB_TOKEN`：Docker Hub Access Token
+
+推送成功后，默认镜像名是：
+
+```text
+你的DockerHub用户名/personal-tools:latest
+```
+
+NAS 上创建 `.env`，填入镜像名和端口：
+
+```env
+APP_PORT=8088
+PERSONAL_TOOLS_IMAGE=你的DockerHub用户名/personal-tools:latest
+```
+
+然后启动或更新：
 
 ```bash
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
 默认访问地址：
@@ -81,10 +102,37 @@ docker compose up -d --build
 http://你的NAS地址:8088
 ```
 
+如果想换端口，例如映射到 `9000`，把 `.env` 改成：
+
+```env
+APP_PORT=9000
+PERSONAL_TOOLS_IMAGE=你的DockerHub用户名/personal-tools:latest
+```
+
+再执行：
+
+```bash
+docker compose up -d
+```
+
+### 本地构建运行
+
+如果想在本机直接从源码构建并启动：
+
+```bash
+docker compose -f compose.yaml -f compose.build.yaml up -d --build
+```
+
+默认访问地址同样是：
+
+```text
+http://localhost:8088
+```
+
 如果想换端口，例如映射到 `9000`：
 
 ```bash
-APP_PORT=9000 docker compose up -d --build
+APP_PORT=9000 docker compose -f compose.yaml -f compose.build.yaml up -d --build
 ```
 
 查看状态：
@@ -105,5 +153,9 @@ docker compose down
 - `index.html`：Vite 应用入口
 - `package.json`：本地开发、构建、测试脚本
 - `Dockerfile`：Nginx 静态托管镜像
-- `compose.yaml`：NAS 上推荐使用的 Docker Compose 启动文件
+- `.github/workflows/docker-publish.yml`：自动构建并推送 Docker Hub 镜像的 GitHub Actions workflow
+- `.dockerignore`：Docker 构建上下文排除规则
+- `.env.example`：NAS 运行时环境变量示例
+- `compose.yaml`：NAS 上推荐使用的 Docker Compose 启动文件，默认拉取远程镜像
+- `compose.build.yaml`：本地从源码构建镜像时使用的 Compose overlay
 - `nginx.conf`：Nginx 配置，包含 SPA 路由 fallback
