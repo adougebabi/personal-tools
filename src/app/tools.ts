@@ -1,6 +1,12 @@
-import { Braces, FileJson2, FileText, type LucideIcon } from "lucide-react";
+import {
+  Binary,
+  Braces,
+  FileJson2,
+  FileText,
+  type LucideIcon,
+} from "lucide-react";
 
-export type ToolId = "text-compare" | "json" | "yaml";
+export type ToolId = "text-compare" | "json" | "yaml" | "base64";
 
 export type ToolDefinition = {
   id: ToolId;
@@ -39,6 +45,15 @@ export const tools: ToolDefinition[] = [
     description: "格式化、校验并定位语法异常",
     eyebrow: "YAML formatter",
     icon: FileJson2,
+  },
+  {
+    id: "base64",
+    path: "/base64",
+    title: "Base64 编解码",
+    shortTitle: "Base64",
+    description: "UTF-8 文本与 Base64 互转",
+    eyebrow: "Base64 codec",
+    icon: Binary,
   },
 ];
 

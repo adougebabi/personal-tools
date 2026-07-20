@@ -23,6 +23,7 @@ src/
 │   ├── status-bar.tsx
 │   └── ui/              # small shadcn-style primitives
 ├── features/
+│   ├── base64/         # UTF-8/Base64 codec engine, tests, and UI
 │   ├── formatters/      # JSON/YAML formatter engines and UI
 │   └── text-compare/    # text diff engine and UI
 ├── lib/                 # shared browser utilities
@@ -56,5 +57,6 @@ src/
 
 - `src/features/formatters/json.ts`: JSON parse/format/minify boundary.
 - `src/features/formatters/yaml.ts`: YAML parse/format boundary.
+- `src/features/base64/base64.ts`: strict UTF-8/standard Base64 codec boundary.
 - `src/features/text-compare/diff.ts`: pure text diff and merge logic.
 - `src/lib/storage.ts`: versioned local autosave helper.

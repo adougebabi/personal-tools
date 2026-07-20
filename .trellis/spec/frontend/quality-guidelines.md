@@ -32,9 +32,11 @@ Quality gates are TypeScript, Vitest, Vite production build, and targeted manual
 
 ## Testing Requirements
 
-- Pure formatter and diff functions require unit tests.
+- Pure formatter, codec, and diff functions require unit tests.
 - UI-only behavior may be verified manually unless a browser test harness is added.
 - Parser error behavior must include invalid-input cases.
+- Text codec tests must cover Unicode round trips and malformed or non-text
+  decoded input instead of testing ASCII success cases only.
 
 ---
 

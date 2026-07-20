@@ -14,6 +14,12 @@ const FormatterTool = lazy(() =>
   })),
 );
 
+const Base64Tool = lazy(() =>
+  import("@/features/base64/base64-tool").then((module) => ({
+    default: module.Base64Tool,
+  })),
+);
+
 function ToolFallback() {
   return (
     <div className="grid min-h-[360px] place-items-center rounded-md border border-slate-200 bg-white text-sm font-semibold text-slate-500 shadow-sm">
@@ -48,6 +54,14 @@ export function App() {
           element={
             <Suspense fallback={<ToolFallback />}>
               <FormatterTool key="yaml" kind="yaml" />
+            </Suspense>
+          }
+        />
+        <Route
+          path="base64"
+          element={
+            <Suspense fallback={<ToolFallback />}>
+              <Base64Tool />
             </Suspense>
           }
         />

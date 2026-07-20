@@ -12,7 +12,7 @@ Use React local state plus URL route state. Do not add a global state library fo
 
 ## State Categories
 
-- URL state: active tool route (`/text-compare`, `/json`, `/yaml`).
+- URL state: active tool route (`/text-compare`, `/json`, `/yaml`, `/base64`).
 - Local component state: selected diff row, cursor position, visible formatter panel, toast messages.
 - Browser-local persisted state: tool drafts and options through versioned localStorage keys.
 - Derived state: parse/format results, diagnostics, diff rows, and counts should be recomputed from source text.
@@ -56,6 +56,8 @@ Not applicable. Tool input and output stay in the browser.
 - Text compare stores left text, right text, and compare options.
 - JSON stores source text; tree edits update this source text.
 - YAML stores source text.
+- Base64 stores source text and encode/decode direction together. Output stays
+  derived so a refresh restores the same operation without persisting duplicate data.
 - Tool clear actions set the visible workspace to empty and clear or overwrite that tool's previous draft.
 
 ### 4. Validation & Error Matrix
@@ -70,11 +72,15 @@ Not applicable. Tool input and output stay in the browser.
 - Good: edit JSON, refresh `/json`, same source text appears.
 - Base: first visit with no storage shows sample content.
 - Bad: edit JSON and tree separately until text and tree disagree.
+- Bad: persist Base64 source without its direction, causing a saved decode input
+  to be treated as encode input after refresh.
 
 ### 6. Tests Required
 
 - Unit-test pure parse/format/diff logic.
 - Manually verify refresh restores each tool.
+- Manually verify Base64 refresh restores both the source and direction while
+  recomputing the output.
 - Manually verify each tool clear action prevents old content from returning.
 
 ### 7. Wrong vs Correct
